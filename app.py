@@ -117,4 +117,15 @@ with gr.Blocks(theme=gr.themes.Soft()) as demo:
     )
 
 if __name__ == "__main__":
-    demo.launch(inbrowser=True)
+    if os.environ.get("COLAB_GPU"):
+        # Google Colab
+        demo.launch(
+            share=True,
+            debug=True
+        )
+    else:
+        # VS Code / Local PC
+        demo.launch(
+            inbrowser=True,
+            debug=True
+        )
