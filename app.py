@@ -65,19 +65,19 @@ with gr.Blocks(theme=gr.themes.Soft()) as demo:
 
     with gr.Row():
         with gr.Column(scale=1):
-            pose_choice = gr.Dropdown(choices=POSES, value="Tree_Pose", label="1. Select Target Pose")
-            reference_image = gr.Image(value=load_reference_image("Tree_Pose"), label="Reference Guide", interactive=False, height=260)
+            pose_choice = gr.Dropdown(choices=POSES, value="Tree_Pose", label="🎯 Select Target Pose")
+            reference_image = gr.Image(value=load_reference_image("Tree_Pose"), label="📖 Reference Pose", interactive=False, height=260)
             
             with gr.Group():
-                gr.Markdown("#### 📹 Camera Viewfinder")
+                gr.Markdown("#### 📷 Live Camera")
                 webcam_input = gr.Image(sources=["webcam"], streaming=True, type="numpy", height=180, show_label=False)
 
-            with gr.Accordion("📁 Static Photo Analysis", open=False):
+            with gr.Accordion("🖼️ Static Image Analysis", open=False):
                 upload_input = gr.Image(label="Upload Image", sources=["upload", "clipboard"], type="numpy", height=180)
                 predict_btn = gr.Button("Analyze Photo", variant="secondary")
 
         with gr.Column(scale=2):
-            output_image = gr.Image(label="Live AI HUD", interactive=False, height=500)
+            output_image = gr.Image(label="🧘 Real-Time Pose Analysis", interactive=False, height=500)
             with gr.Row():
                 detected_pose = gr.Textbox(label="Detected Pose", scale=1)
                 confidence = gr.Textbox(label="Confidence", scale=1)

@@ -11,7 +11,9 @@ def draw_ui(
     feedback,
     top_predictions
 ):
-
+    
+    display_pose = pose.replace("_", " ")
+    
     # Title
 
     cv2.putText(
@@ -28,7 +30,7 @@ def draw_ui(
 
     cv2.putText(
         frame,
-        f"Pose : {pose}",
+        f"Pose : {display_pose}",
         (20, 75),
         cv2.FONT_HERSHEY_SIMPLEX,
         0.75,
@@ -40,7 +42,7 @@ def draw_ui(
 
     cv2.putText(
         frame,
-        f"Confidence : {confidence*100:.1f}%",
+        f"Confidence : {confidence*100:.1f} %",
         (20, 105),
         cv2.FONT_HERSHEY_SIMPLEX,
         0.65,
@@ -78,9 +80,11 @@ def draw_ui(
 
     for pose_name, score in top_predictions:
 
+        display_name = pose_name.replace("_", " ")
+
         cv2.putText(
             frame,
-            f"{pose_name} : {score:.2f}",
+            f"{display_name} : {score*100:.1f} %",
             (20, y),
             cv2.FONT_HERSHEY_SIMPLEX,
             0.55,

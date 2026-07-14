@@ -64,7 +64,17 @@ def process_image(image, from_gradio=False):
     )
 
     # 6. Pose Validation & Feedback Generation
-    feedback_messages = validate_pose(
+    if confidence < CONFIDENCE_THRESHOLD:
+
+        feedback_messages = [
+        "Pose not clearly detected.",
+        "Please move further back.",
+        "Keep your full body visible."
+    ]
+
+    else:
+
+        feedback_messages = validate_pose(
         pose,
         angles
     )

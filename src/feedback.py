@@ -17,6 +17,7 @@ def generate_feedback(feedback_list):
 
         elif "Straighten" in message \
              or "Keep" in message \
+             or "Move" in message \
              or "Square" in message \
              or "Lift" in message \
              or "Raise" in message \
